@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo - Politique de Confidentialité & Mentions Légales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+        }
+
+        .lang-btn {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: black;
+        }
+
+        .section-title {
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation / Lang Selection -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-8 flex justify-between items-center bg-black/80 backdrop-blur-md">
+        <div class="text-2xl font-extrabold tracking-tighter">ECHO.</div>
+        <div class="flex gap-2">
+            <button onclick="setLanguage('fr')" id="btn-fr" class="lang-btn active px-4 py-1 text-xs rounded-full">FR</button>
+            <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-4 py-1 text-xs rounded-full">EN</button>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto pt-32 pb-20 px-6">
+        
+        <!-- Header -->
+        <header class="mb-16">
+            <h1 id="main-title" class="text-4xl md:text-6xl font-bold mb-4 tracking-tight">Mentions Légales.</h1>
+            <p id="last-updated" class="text-gray-500 text-sm">Dernière mise à jour : 26 Décembre 2024</p>
+        </header>
+
+        <!-- Content Area -->
+        <div id="content" class="space-y-12">
+            <!-- Content will be injected here -->
+        </div>
+
+        <!-- Action Footer -->
+        <div class="mt-20 p-8 glass-card text-center">
+            <h3 id="footer-contact-title" class="text-xl font-bold mb-4">Besoin de signaler un abus ?</h3>
+            <p id="footer-contact-text" class="text-gray-400 mb-6 text-sm">Nous prenons la sécurité de notre communauté au sérieux. Si un post enfreint nos règles, contactez-nous immédiatement.</p>
+            <a href="mailto:contact@echo-app.com" class="inline-block bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-colors">
+                Contact & Report
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            fr: {
+                title: "Mentions Légales & Confidentialité",
+                updated: "Dernière mise à jour : 26 Décembre 2024",
+                footerTitle: "Besoin de signaler un abus ?",
+                footerText: "Nous prenons la sécurité de notre communauté au sérieux. Si un post enfreint nos règles ou la loi, contactez-nous immédiatement.",
+                sections: [
+                    {
+                        title: "1. Nature du Service",
+                        content: "Echo est une plateforme sociale permettant la publication anonyme de contenus (confessions, avis, 'spotted'). Le service est destiné aux étudiants à Lomé, Togo."
+                    },
+                    {
+                        title: "2. Limitation de Responsabilité (CRUCIAL)",
+                        content: "En tant que créateurs de la plateforme Echo, nous agissons exclusivement en qualité d'hébergeur technique. **Nous n'exerçons aucun contrôle a priori sur les messages, opinions ou contenus publiés par les utilisateurs.** En conséquence, nous ne saurions être tenus responsables des propos tenus, des diffamations, des atteintes à la vie privée ou de tout contenu illégal publié par un tiers. L'utilisateur est seul responsable de ses publications."
+                    },
+                    {
+                        title: "3. Signalement de Contenu",
+                        content: "Conformément aux bonnes pratiques numériques, Echo met à disposition un système de signalement. Si vous estimez qu'une publication est injurieuse, illégale ou harcelante, vous devez utiliser la fonction 'Signaler' ou nous contacter par email. Nous nous engageons à retirer tout contenu manifestement illicite dans les plus brefs délais après notification."
+                    },
+                    {
+                        title: "4. Données Personnelles",
+                        content: "Bien que les posts soient anonymes pour les autres utilisateurs, nous pouvons collecter des données techniques minimales (ID appareil, logs) pour prévenir les abus graves. Nous ne vendons jamais vos données à des tiers."
+                    },
+                    {
+                        title: "5. Juridiction",
+                        content: "Ces conditions sont régies par les lois en vigueur en République Togolaise. Tout litige relatif à l'utilisation d'Echo sera soumis aux tribunaux compétents de Lomé."
+                    }
+                ]
+            },
+            en: {
+                title: "Legal Notice & Privacy",
+                updated: "Last updated: December 26, 2024",
+                footerTitle: "Need to report abuse?",
+                footerText: "We take community safety seriously. If a post violates our rules or the law, please contact us immediately.",
+                sections: [
+                    {
+                        title: "1. Nature of Service",
+                        content: "Echo is a social platform allowing anonymous content posting (confessions, takes, 'spotted'). The service is intended for students in Lomé, Togo."
+                    },
+                    {
+                        title: "2. Limitation of Liability (CRITICAL)",
+                        content: "As the creators of the Echo platform, we act exclusively as a technical hosting provider. **We do not exercise any prior control over the messages, opinions, or content posted by users.** Consequently, we cannot be held responsible for any remarks made, defamation, privacy violations, or any illegal content posted by a third party. The user is solely responsible for their posts."
+                    },
+                    {
+                        title: "3. Content Reporting",
+                        content: "In accordance with digital best practices, Echo provides a reporting system. If you believe a post is offensive, illegal, or harassing, you must use the 'Report' function or contact us via email. We commit to removing any clearly illicit content as soon as possible after notification."
+                    },
+                    {
+                        title: "4. Personal Data",
+                        content: "Although posts are anonymous to other users, we may collect minimal technical data (device ID, logs) to prevent serious abuse. We never sell your data to third parties."
+                    },
+                    {
+                        title: "5. Jurisdiction",
+                        content: "These terms are governed by the laws of the Republic of Togo. Any dispute relating to the use of Echo will be submitted to the competent courts of Lomé."
+                    }
+                ]
+            }
+        };
+
+        function setLanguage(lang) {
+            const data = translations[lang];
+            
+            // Update Text
+            document.getElementById('main-title').innerText = data.title;
+            document.getElementById('last-updated').innerText = data.updated;
+            document.getElementById('footer-contact-title').innerText = data.footerTitle;
+            document.getElementById('footer-contact-text').innerText = data.footerText;
+
+            // Update Buttons State
+            document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            // Render Sections
+            const container = document.getElementById('content');
+            container.innerHTML = data.sections.map(s => `
+                <section class="border-l border-gray-800 pl-6 py-2">
+                    <h2 class="section-title">${s.title}</h2>
+                    <p class="text-gray-300 leading-relaxed font-light">${s.content}</p>
+                </section>
+            `).join('');
+        }
+
+        // Initialize
+        window.onload = () => setLanguage('fr');
+    </script>
+</body>
+</html>
